@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Menubar</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        text-decoration: none;
+        box-sizing: border-box;
+      }
+      .logo img { width: 55px; }
+      .mobil-menu-bar {
+        background-color: rgb(163, 32, 32);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+      }
+      .mobil-menu-bar a {
+        font-size: 1.5em;
+        color: #cd9561;
+      }
+      .menu-list {
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100vh;
+        background-color: rgba(163, 32, 32, 0.897);
+        color: #cd9561;
+        font-family: Arial, Helvetica, sans-serif;
+        position: absolute;
+        transition: .5s ease;
+      }
+      .menu-list ul {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        margin: 50px;
+        gap: 30px;
+      }
+      .close {
+        display: flex;
+        justify-content: end;
+        margin: 20px;
+        transition: .3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mobil-menu-bar">
+        <div class="logo"><img src="logo.jpg" alt="" /></div>
+        <div onclick="openmenu()"><a class="fa-solid fa-bars"></a></div>
+        <div id="menubar" class="menu-list">
+          <div onclick="closemenu()" class="close">
+            <a class="fa-solid fa-xmark"></a>
+          </div>
+          <ul>
+            <li>Home</li>
+            <li>Services</li>
+            <li>About</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      function openmenu() {
+        let menubar = document.getElementById("menubar");
+        menubar.style.left = 0;
+      }
+      function closemenu() {
+        let menubar = document.getElementById("menubar");
+        menubar.style.left = "-100%";
+      }
+    </script>
+  </body>
+</html>
